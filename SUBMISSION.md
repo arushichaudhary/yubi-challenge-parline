@@ -2,8 +2,8 @@
 
 **Candidate Name:** Aarushi Chaudhary
 **Institution & Roll Identifier:** VIT Bhopal University | 23BCE11152
-**GitHub Repository Link:** [URL]
-**Target Commit Hash:** [SHA]
+**GitHub Repository Link:** https://github.com/arushichaudhary/yubi-challenge-parline.git
+**Target Commit Hash:** 439a1185be7f6ce3a319e3a718bc89ef8a75bbaa
 
 ## 1. Problem Definition
 Price fixed-income instruments deterministically and at volume: parse term sheets, build exact cash-flow schedules under day-count and business-day conventions, convert between yield and price, and model how demand responds to price. Correctness must be provable, not asserted.
