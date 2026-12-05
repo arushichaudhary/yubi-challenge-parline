@@ -1,0 +1,45 @@
+{
+  "settle": "2026-12-07",
+  "bonds": [
+    {"label": "Government bond, semi-annual 30/360",
+     "bond": {"id": "GOV-2034", "issue_date": "2024-04-08", "maturity": "2034-04-08", "coupon": 7.10, "frequency": 2, "day_count": "30/360"},
+     "mode": "yield", "value": 6.85},
+    {"label": "Corporate, annual ACT/365F",
+     "bond": {"id": "CORP-A-2029", "issue_date": "2023-06-30", "maturity": "2029-06-30", "coupon": 9.25, "frequency": 1, "day_count": "ACT/365F"},
+     "mode": "yield", "value": 9.60},
+    {"label": "Corporate, quarterly 30E/360",
+     "bond": {"id": "CORP-B-2031", "issue_date": "2024-09-15", "maturity": "2031-09-15", "coupon": 8.50, "frequency": 4, "day_count": "30E/360"},
+     "mode": "price", "value": 99.40},
+    {"label": "Step-up coupon, ACT/ACT ICMA",
+     "bond": {"id": "STEPUP-2030", "issue_date": "2025-03-31", "maturity": "2030-03-31", "coupon": 6.00, "frequency": 2, "day_count": "ACT/ACT ICMA",
+              "step_ups": [{"date": "2028-03-31", "rate": 7.50}]},
+     "mode": "yield", "value": 7.10},
+    {"label": "Amortizing, 25% + 25% before maturity",
+     "bond": {"id": "AMORT-2028", "issue_date": "2025-06-30", "maturity": "2028-06-30", "coupon": 8.00, "frequency": 2, "day_count": "30/360",
+              "amortization": [{"date": "2027-06-30", "fraction": 0.25}, {"date": "2027-12-31", "fraction": 0.25}]},
+     "mode": "yield", "value": 8.20},
+    {"label": "Callable with a call ladder",
+     "bond": {"id": "CALL-2032", "issue_date": "2025-03-15", "maturity": "2032-03-15", "coupon": 8.75, "frequency": 2, "day_count": "30/360",
+              "calls": [{"date": "2029-03-15", "price": 102}, {"date": "2030-03-15", "price": 101}, {"date": "2031-03-15", "price": 100}]},
+     "mode": "price", "value": 103.20},
+    {"label": "Zero coupon, ACT/365F",
+     "bond": {"id": "ZERO-2030", "issue_date": "2025-12-31", "maturity": "2030-12-31", "coupon": 0, "frequency": 0, "day_count": "ACT/365F"},
+     "mode": "yield", "value": 7.40},
+    {"label": "Month-end rule, February maturity",
+     "bond": {"id": "EOM-2030", "issue_date": "2025-02-28", "maturity": "2030-02-28", "coupon": 6.50, "frequency": 2, "day_count": "30/360", "eom": true},
+     "mode": "yield", "value": 6.70},
+    {"label": "Short first coupon (stub period)",
+     "bond": {"id": "STUB-2031", "issue_date": "2026-10-20", "maturity": "2031-12-15", "coupon": 7.25, "frequency": 2, "day_count": "ACT/ACT ICMA",
+              "holidays": ["2027-06-15"]},
+     "mode": "yield", "value": 7.25}
+  ],
+  "order_book": {
+    "bond": "GOV-2034-NEW",
+    "issue_size": 50000000,
+    "orders": [
+      {"yield": 6.70, "size": 8000000}, {"yield": 6.75, "size": 6000000}, {"yield": 6.80, "size": 9000000},
+      {"yield": 6.85, "size": 7000000}, {"yield": 6.90, "size": 11000000}, {"yield": 6.95, "size": 9000000},
+      {"yield": 7.00, "size": 12000000}, {"yield": 7.05, "size": 6000000}, {"yield": 7.10, "size": 14000000}
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parline: bond pricing engine</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <img src="/logo.svg" alt="">
+      <div><h1>Parline</h1><p>Bond pricing engine</p></div>
+    </div>
+    <form id="form" autocomplete="off">
+      <label for="preset">Start from a sample bond</label>
+      <select id="preset" class="preset"></select>
+
+      <label for="id">Bond name</label>
+      <input id="id" value="GOV-2034">
+      <div class="pair">
+        <div><label for="issue_date">Issue date</label><input id="issue_date" type="date" required></div>
+        <div><label for="maturity">Maturity</label><input id="maturity" type="date" required></div>
+      </div>
+      <div class="pair">
+        <div><label for="coupon">Coupon (% a year)</label><input id="coupon" type="number" step="any" min="0" required></div>
+        <div><label for="frequency">Payments a year</label>
+          <select id="frequency"><option value="0">Zero coupon</option><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="12">12</option></select></div>
+      </div>
+      <label for="day_count">Day count</label>
+      <select id="day_count">
+        <option>30/360</option><option>30E/360</option><option>ACT/360</option><option>ACT/365F</option><option>ACT/ACT ISDA</option><option>ACT/ACT ICMA</option>
+      </select>
+      <label for="bdc">Payment date rule</label>
+      <select id="bdc">
+        <option value="modified_following">Modified following</option><option value="following">Following</option>
+        <option value="preceding">Preceding</option><option value="unadjusted">Unadjusted</option>
+      </select>
+      <label class="check"><input id="eom" type="checkbox" checked> Keep payment dates at month end</label>
+
+      <div class="group"></div>
+      <div class="pair">
+        <div><label for="settle">Settlement date</label><input id="settle" type="date" required></div>
+        <div><label for="redemption">Redemption</label><input id="redemption" type="number" step="any" value="100"></div>
+      </div>
+      <div class="pair">
+        <div><label for="mode">You know the</label>
+          <select id="mode"><option value="yield">Yield (%)</option><option value="price">Clean price</option></select></div>
+        <div><label for="value">Value</label><input id="value" type="number" step="any" required></div>
+      </div>
+
+      <details>
+        <summary>Step-ups, amortization, calls, holidays</summary>
+        <label for="step_ups">Step-up coupons: date, rate %</label>
+        <textarea id="step_ups" placeholder="2028-03-31, 7.5"></textarea>
+        <label for="amortization">Amortization: date, fraction of face</label>
+        <textarea id="amortization" placeholder="2027-06-30, 0.25"></textarea>
+        <label for="calls">Call schedule: date, price</label>
+        <textarea id="calls" placeholder="2029-03-15, 102"></textarea>
+        <label for="holidays">Holidays: one date per line</label>
+        <textarea id="holidays" placeholder="2027-01-26"></textarea>
+      </details>
+      <button class="go" type="submit">Price this bond</button>
+    </form>
+  </aside>
+
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="result" hidden>
+      <section class="hero">
+        <div class="quote">
+          <div class="name" id="bondname"></div>
+          <div class="lbl">Clean price per 100</div>
+          <div class="big num" id="clean"></div>
+          <div class="rows" id="sub"></div>
+        </div>
+        <div class="chartbox">
+          <h2>How the price moves with yield</h2>
+          <p>Move over the chart to read a price for any yield.</p>
+          <div class="legend"><span><i style="background:#4D6F8F"></i>Full repricing</span><span><i style="background:#6C8EAD"></i>Duration only</span><span><i style="background:#9CAF88"></i>Par (100)</span></div>
+          <svg id="pychart" viewBox="0 0 640 290" width="100%" role="img" aria-label="Price against yield"></svg>
+        </div>
+      </section>
+      <div class="metrics" id="metrics"></div>
+      <div class="trust" id="trust"></div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="cf">Cash flows</button>
+        <button role="tab" aria-selected="false" data-tab="shock">Rate shocks</button>
+        <button role="tab" aria-selected="false" data-tab="book">New issue order book</button>
+        <button role="tab" aria-selected="false" data-tab="audit">Self-audit</button>
+      </div>
+      <section class="panel" id="tab-cf">
+        <div class="card"><div class="legend"><span><i style="background:#6C8EAD"></i>Coupon</span><span><i style="background:#9CAF88"></i>Principal</span></div><svg id="cfchart" viewBox="0 0 960 190" width="100%" role="img" aria-label="Cash flows over time"></svg></div>
+        <div class="card"><div class="scroll"><table id="cftable"></table></div></div>
+      </section>
+      <section class="panel" id="tab-shock" hidden>
+        <p class="note">Each row reprices the bond at the shifted yield. The last column is what duration and convexity miss.</p>
+        <div class="card"><div class="legend"><span><i style="background:#9CAF88"></i>Gain</span><span><i style="background:#6C8EAD"></i>Loss</span><span><i class="dot" style="background:#263544"></i>Duration only</span><span class="hint">Shifts in basis points</span></div><svg id="shockchart" viewBox="0 0 960 230" width="100%" role="img" aria-label="Profit and loss by rate shock"></svg></div>
+        <div class="card"><div class="scroll"><table id="shocktable"></table></div></div>
+      </section>
+      <section class="panel" id="tab-book" hidden>
+        <div class="book-grid">
+          <div>
+            <p class="note">Enter investor orders as the lowest yield each will accept and the size. Parline prices the bond you entered as a new issue at the settlement date.</p>
+            <label for="issue_size">Issue size</label><input id="issue_size" type="number" value="50000000">
+            <label for="orders">Orders: yield %, size</label><textarea id="orders"></textarea>
+            <button class="btn" id="runbook" type="button">Find the clearing yield</button>
+          </div>
+          <div id="bookout"><p class="empty">Run the book to see where the issue clears and how much extra demand each yield concession bought.</p></div>
+        </div>
+      </section>
+      <section class="panel" id="tab-audit" hidden>
+        <p class="note">Re-prices randomly generated bonds with the float64 engine and a 50-digit Decimal engine, then checks they agree.</p>
+        <button class="btn" id="runaudit" type="button">Run self-audit</button>
+        <div id="auditout" class="scroll" style="margin-top:14px"></div>
+      </section>
+    </div>
+    <div id="empty" class="empty">
+      <img src="/logo.svg" alt=""><h2>Price a bond from its term sheet</h2>
+      <p>Pick a sample on the left or enter your own. You get price, accrued interest, yield, risk measures, every cash flow, and a shock ladder.</p>
+    </div>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

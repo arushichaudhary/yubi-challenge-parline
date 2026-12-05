@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Parline logo">
+  <rect x="1.5" y="1.5" width="93" height="93" rx="21" fill="#4D6F8F" stroke="#B0E0E6" stroke-width="3"/>
+  <circle cx="48" cy="48" r="34" fill="#B0E0E6" opacity="0.18"/>
+  <path d="M16 20 C 26 62, 50 72, 82 74" fill="none" stroke="#B0E0E6" stroke-width="6" stroke-linecap="round"/>
+  <line x1="12" y1="46" x2="84" y2="46" stroke="#9CAF88" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
+  <circle cx="30" cy="46" r="8" fill="#F7F5EF"/>
+  <circle cx="30" cy="46" r="3.2" fill="#4D6F8F"/>
+</svg>
