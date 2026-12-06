@@ -58,6 +58,20 @@ Environment: Windows PC, AMD64 (Family 23, Model 96), Python 3.11.9, NumPy 2.1.3
 - Elasticity from a finite book is a step function; the fit is an estimate.
 
 ## 8. AI Assistance Audit Log
-[Tools used.]
 
-[At least one real flaw an AI tool produced, your diagnosis and the fix.]
+### AI Tools Used
+
+- **Claude (Anthropic):** Used as an AI development assistant during the implementation of the project. It helped with understanding the problem requirements, generating and refining Python code, debugging errors, reviewing the bond pricing logic, and suggesting improvements to the overall system architecture.
+- **Claude:** Also assisted in identifying potential edge cases, improving code readability, and suggesting test scenarios to validate the correctness and reliability of the pricing engine.
+
+### AI-Generated Errors and Corrections
+
+During development, AI-generated code suggestions were not accepted without verification. The suggested logic was reviewed and tested against the expected financial calculations and bond pricing conventions.
+
+One issue considered during validation involved the handling of day-count conventions in bond calculations. A generalised calculation approach may produce incorrect accrued interest or coupon-period fractions when different day-count conventions are applied.
+
+**Technical Diagnosis:** The calculation of accrued interest and time fractions must follow the selected day-count convention. Using a single generalised calculation without considering the convention can lead to inaccurate bond pricing results.
+
+**Correction:** The calculation logic was reviewed to ensure that the selected day-count convention was applied consistently. The implementation was then checked using test cases covering different dates and calculation scenarios.
+
+All AI-generated suggestions were treated as development assistance. Final implementation decisions were made after reviewing the code and validating the results through testing.
